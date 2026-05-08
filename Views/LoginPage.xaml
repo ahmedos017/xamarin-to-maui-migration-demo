@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiMigrationDemo.ViewModels"
+             x:Class="MauiMigrationDemo.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="Sign In"
+             BackgroundColor="{StaticResource Background}">
+
+    <ContentPage.BindingContext>
+        <vm:LoginViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32,80,32,32" Spacing="24">
+
+            <!-- Logo / Brand area -->
+            <Border StrokeShape="RoundRectangle 16" 
+                    Stroke="Transparent"
+                    BackgroundColor="{StaticResource Accent}"
+                    HeightRequest="80" 
+                    WidthRequest="80"
+                    HorizontalOptions="Center">
+                <Label Text="🚀" 
+                       FontSize="40"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+            <Label Text="Welcome back"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Sign in to continue"
+                   FontSize="14"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalOptions="Center" />
+
+            <!-- Email field -->
+            <Border StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    Padding="16,4">
+                <Entry Placeholder="Email"
+                       Text="{Binding Email}"
+                       Keyboard="Email"
+                       FontSize="14" />
+            </Border>
+
+            <!-- Password field -->
+            <Border StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    Padding="16,4">
+                <Entry Placeholder="Password"
+                       Text="{Binding Password}"
+                       IsPassword="True"
+                       FontSize="14" />
+            </Border>
+
+            <!-- Sign in button -->
+            <Button Text="Sign In"
+                    Command="{Binding SignInCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    BackgroundColor="{StaticResource Accent}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="52"
+                    CornerRadius="12" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                              IsVisible="{Binding IsBusy}"
+                              Color="{StaticResource Accent}" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   FontSize="13"
+                   IsVisible="{Binding HasError}"
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
