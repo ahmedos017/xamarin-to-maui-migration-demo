@@ -148,8 +148,8 @@ I'm a Senior Software Engineer based in Dubai with **6+ years** in .NET, mobile 
 
 If you're stuck on a Xamarin migration or need a senior .NET engineer for production work:
 
-- **Upwork:** [your-upwork-link]
-- **Fiverr:** [your-fiverr-link]
+- **Upwork:** [(https://www.upwork.com/freelancers/~01cd40e44459033949?mp_source=share)]
+- **Fiverr:** [https://www.fiverr.com/s/kLPYPjb]
 - **LinkedIn:** linkedin.com/in/ahmed-elfatih-881530287
 
 ---
